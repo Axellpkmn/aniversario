@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Aniversario ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            color: #333;
+        }
+
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 80vh;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: transform 0.6s ease, opacity 0.6s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(100%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            width: 100%;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #fff;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .header img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .header .username {
+            font-weight: bold;
+            font-size: 1em;
+        }
+
+        .sub-slider {
+            width: 100%;
+            display: flex;
+            transition: transform 0.8s ease;
+            flex: 1;
+        }
+
+        .sub-slide {
+            min-width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .sub-slide video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .text {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.808);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #000000;
+            font-weight: bold;
+            font-size: 0.95em;
+        }
+
+        .footer {
+            width: 100%;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #ddd;
+            background: #fff;
+        }
+
+        .footer .icons {
+            display: flex;
+            gap: 10px;
+            font-size: 1.1em;
+        }
+
+        .footer .time {
+            font-size: 0.8em;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" id="gallery">
+
+        <!-- SLIDE 1 -->
+        <div class="slide active">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/sombra.JPEG');">
+                    <div class="text">Hoy hacemos nuestro primer año mi Ñeñi 💕</div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="slide">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/legos.JPEG');">
+                    <div class="text">La Única palabra que encuentro para vos es...</div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="slide">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/anillitos.JPEG');">
+                    <div class="text">Gracias 💕💕💕</div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- BLOQUES CON SUB-SLIDER -->
+        <!-- Sonrisas -->
+        <div class="slide" data-block="sonrisas">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/sonrisita.JPEG');">
+                    <div class="text">Gracias por cada sonrisa ✨</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/sonrisita2.JPEG');"></div>
+                <div class="sub-slide" style="background-image: url('img/caballito.JPG');"></div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Besos -->
+        <div class="slide" data-block="besos">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/beso1.JPG');">
+                    <div class="text">Gracias por cada beso 🥰</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/beso2.JPG');"></div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Viajes -->
+        <div class="slide" data-block="viaje">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/viaje1.JPEG');">
+                    <div class="text">Gracias por cada viajecito 🧳</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/viaje2.JPEG');"></div>
+                <div class="sub-slide" style="background-image: url('img/viaje3.JPG');"></div>
+                <div class="sub-slide" style="background-image: url('img/viaje5.JPEG');"></div>
+                <div class="sub-slide">
+                    <video autoplay muted loop playsinline>
+                        <source src="img/viaje4.MP4" type="video/mp4">
+                        Tu navegador no soporta videos.
+                    </video>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Gatos -->
+        <div class="slide" data-block="gatos">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/gorda3.JPG');">
+                    <div class="text">Gracias por confiarme tus niñas y dejarme quererlas como mías 😻</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/gorda2.JPEG');"></div>
+                <div class="sub-slide" style="background-image: url('img/gorda.JPEG');"></div>
+                <div class="sub-slide">
+                    <video autoplay muted loop playsinline>
+                        <source src="img/mordida.mp4" type="video/mp4">
+                        Tu navegador no soporta videos.
+                    </video>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Cuidarme -->
+        <div class="slide" data-block="cuidarme">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/peinando.JPEG');">
+                    <div class="text">Gracias por cuidarme y ponerme lindo 😎</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/peinando2.JPG');"></div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Fotitos -->
+        <div class="slide" data-block="fotito">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/fotito.JPEG');">
+                    <div class="text">Gracias por cada fotito 📷</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/fotito2.JPEG');"></div>
+                <div class="sub-slide" style="background-image: url('img/espejo.JPG');"></div>
+                <div class="sub-slide" style="background-image: url('img/espejo2.JPEG');"></div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Siestita -->
+        <div class="slide" data-block="siestita">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/durmiendo.JPG');">
+                    <div class="text">Gracias por las siestitas 💤</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/durmiendo2.JPEG');"></div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- Yo mismo -->
+        <div class="slide" data-block="yomismo">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-image: url('img/yomismo.JPEG');">
+                    <div class="text">Gracias por dejarme ser yo mismo</div>
+                </div>
+                <div class="sub-slide" style="background-image: url('img/pichinguitos.JPG');">
+                    <div class="text">Y por ser vos misma conmigo 😍</div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Hace 1 año</div>
+            </div>
+        </div>
+
+        <!-- BLOQUE FINAL -->
+        <div class="slide" id="final-slide">
+            <div class="header">
+                <img src="img/sonrisita.JPEG" alt="avatar">
+                <div class="username">Axell y Ñeñi 💕</div>
+            </div>
+            <div class="sub-slider">
+                <div class="sub-slide" style="background-color: #eeb8f3; display: flex; justify-content: center; align-items: center;">
+                    <div class="text" style="background: none; color: #d63384; font-size: 1.2em; text-align: center;top: 44%;">
+                        Gracias por este año increíble, mi reina 💕<br>¡Por muchos más juntos! <br>Te amo mi vida 💕
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="icons">❤️ 💬 📤</div>
+                <div class="time">Fin</div>
+            </div>
+        </div>
+
+    </div> <!-- .container -->
+
+    <script>
+        const slides = document.querySelectorAll(".slide");
+        let current = 0;
+        const gallery = document.getElementById("gallery");
+
+        const subIndexes = new Map();
+
+        gallery.addEventListener("click", () => {
+            const activeSlide = slides[current];
+            const subSlider = activeSlide.querySelector(".sub-slider");
+
+            if (subSlider) {
+                const subSlides = activeSlide.querySelectorAll(".sub-slide");
+                let subIndex = subIndexes.get(activeSlide) || 0;
+
+                if (subIndex < subSlides.length - 1) {
+                    subIndex++;
+                    subSlider.style.transform = `translateX(-${subIndex * 100}%)`;
+                    subIndexes.set(activeSlide, subIndex);
+                    return;
+                } else {
+                    subIndex = 0;
+                    subSlider.style.transform = `translateX(0)`;
+                    subIndexes.set(activeSlide, subIndex);
+                }
+            }
+
+            // transición vertical
+            const next = current + 1;
+
+            // Si es el último slide, no avanzar más
+            if (next >= slides.length) return;
+
+            slides[next].style.transform = `translateY(100%)`;
+            requestAnimationFrame(() => {
+                slides[current].classList.remove("active");
+                slides[next].classList.add("active");
+                slides[next].style.transform = `translateY(0)`;
+            });
+            current = next;
+        });
+    </script>
+</body>
+
+</html>
